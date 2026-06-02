@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRIMARY DAY — 25 septembre 2026 · Paris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+
+    /* ── FONTS ──────────────────────────────────────────────────────── */
+    @font-face {
+      font-family: 'Brokmann';
+      src: url('fonts/Brokmann-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Brokmann';
+      src: url('fonts/Brokmann-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Brokmann';
+      src: url('fonts/Brokmann-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+
+    /* ── VARIABLES ──────────────────────────────────────────────────── */
+    :root {
+      --bordeaux : #3D1A35;
+      --blanc    : #FFFFFF;
+      --creme    : #F7F4F0;
+      --or       : #EFC712;
+      --noir     : #1A0F18;
+      --corps    : #2D2D2D;
+      --f        : 'Brokmann', 'DM Sans', sans-serif;
+    }
+
+    /* ── RESET ──────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--blanc);
+      color: var(--corps);
+      font-family: var(--f);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── ANIMATIONS ─────────────────────────────────────────────────── */
+    .anim {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+    .anim.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── NAVBAR ─────────────────────────────────────────────────────── */
+    .navbar {
+      background: #FFFFFF;
+      position: sticky; top: 0; z-index: 100;
+      height: 64px; padding: 0 48px;
+      display: flex; align-items: center;
+      border-bottom: 1px solid rgba(61,26,53,0.08);
+    }
+    .nav-left {
+      display: flex; align-items: center;
+      gap: 0; flex-shrink: 0;
+    }
+    .nav-logo-event { height: 36px; }
+    .nav-separator {
+      color: #3D1A35; opacity: 0.2;
+      margin: 0 16px; font-size: 18px; line-height: 1;
+    }
+    .nav-tagline {
+      font-family: var(--f); font-weight: 400; font-style: italic;
+      font-size: 13px; color: #EFC712; letter-spacing: 0.08em;
+    }
+    .nav-spacer { flex: 1; }
+    .nav-right {
+      display: flex; align-items: center;
+      gap: 24px; flex-shrink: 0;
+    }
+    .nav-organizer { display: flex; align-items: center; gap: 6px; }
+    .nav-organizer-label {
+      font-family: var(--f); font-weight: 400; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: #3D1A35; opacity: 0.45;
+    }
+    .nav-logo-brand { height: 16px; opacity: 0.55; }
+    .nav-cta {
+      background: #EFC712; color: #3D1A35;
+      font-family: var(--f); font-weight: 500; font-size: 14px;
+      padding: 10px 22px; border-radius: 4px;
+      text-decoration: none; white-space: nowrap;
+      transition: filter 0.2s ease;
+    }
+    .nav-cta:hover { filter: brightness(1.08); }
+
+    /* ── SECTION 1 — HERO ───────────────────────────────────────────── */
+    #hero {
+      background: #3D1A35;
+      padding: 80px 48px 60px;
+      display: flex;
+      align-items: center;
+      gap: 80px;
+    }
+    .hero-left {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
+    .hero-logo {
+      width: 200px; height: auto;
+      display: block; margin-bottom: 20px;
+    }
+    .hero-meta {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 24px;
+    }
+    .hero-meta svg { color: var(--or); width: 14px; height: 14px; flex-shrink: 0; }
+    .hero-meta span {
+      font-weight: 500; font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.7);
+    }
+    .hero-meta .sep { color: rgba(255,255,255,0.3); letter-spacing: 0; }
+    .hero-title {
+      font-weight: 600; font-size: 38px;
+      color: #FFFFFF; line-height: 1.2; margin-bottom: 20px;
+    }
+    .hero-text {
+      font-weight: 400; font-size: 16px;
+      color: rgba(255,255,255,0.85); line-height: 1.75;
+      max-width: 480px; margin-bottom: 32px;
+    }
+    .hero-cta {
+      background: var(--or); color: var(--bordeaux);
+      font-family: var(--f); font-weight: 600; font-size: 16px;
+      padding: 14px 32px; border-radius: 4px;
+      text-decoration: none; display: inline-block;
+      transition: filter 0.2s ease;
+    }
+    .hero-cta:hover { filter: brightness(1.08); }
+
+    /* Colonne droite */
+    .hero-right {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: flex-end;
+      overflow: visible;
+    }
+    .hero-eventail {
+      width: 100%; height: auto; max-height: none;
+      display: block; border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+    /* Fallback éventail CSS si eventail.png absent */
+    .eventail-fallback {
+      position: relative; height: 420px; width: 100%;
+    }
+    .fan {
+      position: absolute; width: 240px; height: 320px;
+      object-fit: cover; object-position: center top;
+      border-radius: 10px; box-shadow: 0 20px 56px rgba(0,0,0,0.5);
+    }
+    .fan.fp-back   { transform: rotate(-6deg); z-index: 1; top: 40px; left: 10px; }
+    .fan.fp-center { z-index: 3; top: 10px; left: 50%; margin-left: -120px; }
+    .fan.fp-front  { transform: rotate(5deg); z-index: 2; top: 65px; right: 10px; }
+
+    /* ── SECTION 2 — ACTEURS ────────────────────────────────────────── */
+    .acteurs-logos {
+      display: flex; align-items: center; justify-content: center;
+      gap: 48px; flex-wrap: wrap;
+      padding: 40px 8%;
+      background: #FFFFFF;
+    }
+    .logo-wrap {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-wrap img {
+      height: auto; width: auto;
+      max-height: 38px;
+      filter: grayscale(100%) opacity(0.45);
+      transition: filter 0.2s ease;
+    }
+    .logo-wrap img:hover { filter: grayscale(0%) opacity(1); }
+
+    /* ── TITRES DE SECTION — règle partagée ────────────────────────── */
+    .sec-title-dark, .sec-title-dark-sm, .sec-title-light, .lieu-title, .request-title {
+      font-family: var(--f); font-weight: 600; font-size: 48px; line-height: 1.15;
+    }
+
+    /* ── SECTION 3 — THÈMES ─────────────────────────────────────────── */
+    #themes {
+      background: var(--creme);
+      padding: 100px 60px;
+    }
+    .sec-title-dark {
+      color: var(--bordeaux);
+      text-align: center; margin-bottom: 56px;
+    }
+    .themes-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .theme-card {
+      background: var(--blanc); border-radius: 8px; padding: 32px;
+      box-shadow: 0 2px 16px rgba(61,26,53,0.06);
+    }
+    .theme-tag {
+      display: inline-block;
+      background: rgba(200,150,12,0.1); color: var(--or);
+      border-radius: 20px; padding: 3px 10px;
+      font-family: var(--f); font-weight: 500; font-size: 12px;
+      margin-bottom: 16px;
+    }
+    .theme-card h3 {
+      font-weight: 600; font-size: 22px; color: var(--bordeaux);
+      line-height: 1.2; margin-bottom: 10px;
+    }
+    .theme-card p {
+      font-weight: 400; font-size: 15px;
+      color: rgba(45,45,45,0.65); line-height: 1.6;
+    }
+
+    /* ── SECTION 4 — FORMAT ─────────────────────────────────────────── */
+    #format {
+      background: #F7F4F0;
+      padding: 80px 60px;
+    }
+    .sec-title-dark-sm {
+      color: var(--bordeaux);
+      text-align: center; margin-bottom: 56px;
+    }
+    .format-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 24px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .format-item { display: flex; flex-direction: column; gap: 6px; }
+    .format-icon { color: var(--or); margin-bottom: 8px; }
+    .format-label { font-weight: 600; font-size: 20px; color: var(--bordeaux); line-height: 1.25; }
+    .format-sublabel { font-weight: 400; font-size: 14px; color: rgba(45,45,45,0.6); }
+
+    /* ── SECTION 5 — SPEAKERS ───────────────────────────────────────── */
+    #speakers {
+      background: var(--bordeaux);
+      padding: 100px 60px;
+    }
+    .sec-title-light {
+      color: var(--blanc);
+      text-align: center; margin-bottom: 48px;
+    }
+    .speakers-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .speaker-card {
+      position: relative; overflow: hidden;
+      border-radius: 8px; height: 380px;
+      cursor: default; transition: transform 0.3s ease;
+    }
+    .speaker-card:hover { transform: translateY(-4px); }
+    .speaker-card img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      filter: grayscale(100%); display: block;
+      transition: filter 0.4s ease;
+    }
+    .speaker-card:hover img { filter: grayscale(0%); }
+    /* Placeholder pour photos manquantes */
+    .speaker-card .sp-placeholder {
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .speaker-card .sp-placeholder span {
+      font-weight: 600; font-size: 32px; color: rgba(255,255,255,0.2);
+    }
+    .speaker-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(61,26,53,0.95) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .speaker-text {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 24px; z-index: 2;
+    }
+    .speaker-name { font-weight: 600; font-size: 22px; color: var(--blanc); line-height: 1.15; margin-bottom: 4px; }
+    .speaker-role { font-weight: 400; font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+    .speaker-org  { font-weight: 400; font-size: 13px; color: rgba(255,255,255,0.7); }
+
+    /* ── SECTION 6 — LIEU ───────────────────────────────────────────── */
+    #lieu {
+      background: #FFFFFF;
+      padding: 100px 8%;
+      display: flex; align-items: center; gap: 80px;
+    }
+    .lieu-text { flex: 0 0 45%; }
+    .lieu-title {
+      color: #3D1A35; margin-bottom: 16px;
+    }
+    .lieu-desc {
+      font-weight: 400; font-size: 17px;
+      color: rgba(45,45,45,0.75); line-height: 1.8;
+      max-width: 380px;
+    }
+    .lieu-mosaic {
+      flex: 0 0 55%;
+      display: grid;
+      grid-template-columns: 60% 40%;
+      grid-template-rows: 1fr 1fr;
+      height: 480px; gap: 4px;
+      border-radius: 12px; overflow: hidden;
+    }
+    .mosaic-main   { grid-column: 1; grid-row: 1 / 3; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mosaic-top    { grid-column: 2; grid-row: 1;     width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mosaic-bottom { grid-column: 2; grid-row: 2;     width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ── SECTION 7 — FORMULAIRE ─────────────────────────────────────── */
+    #request {
+      background: #3D1A35;
+      border-top: 4px solid #EFC712;
+      padding: 100px 8%;
+    }
+    .request-inner {
+      max-width: 560px; margin: 0 auto; text-align: center;
+    }
+    .request-title {
+      color: #FFFFFF; margin-bottom: 12px;
+    }
+    .request-subtitle {
+      font-weight: 400; font-size: 16px;
+      color: rgba(255,255,255,0.6); margin-bottom: 48px;
+    }
+    #invitation-form {
+      display: flex; flex-direction: column; gap: 16px;
+      text-align: left;
+    }
+    #invitation-form label {
+      display: block;
+      font-family: var(--f); font-weight: 500; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.5); margin-bottom: 6px;
+    }
+    #invitation-form input {
+      width: 100%; box-sizing: border-box;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 6px;
+      padding: 14px 16px;
+      font-family: var(--f); font-size: 15px; color: #FFFFFF;
+      outline: none; transition: border-color 0.2s ease;
+    }
+    #invitation-form input::placeholder { color: rgba(255,255,255,0.3); }
+    #invitation-form input:focus { border-color: #EFC712; }
+    #invitation-form button[type="submit"] {
+      width: 100%; background: #EFC712; color: #3D1A35;
+      font-family: var(--f); font-weight: 600; font-size: 17px;
+      padding: 16px 48px; border: none; border-radius: 4px;
+      cursor: pointer; margin-top: 8px; transition: filter 0.2s ease;
+    }
+    #invitation-form button[type="submit"]:hover { filter: brightness(1.08); }
+    .form-confirm {
+      font-weight: 400; font-style: italic; font-size: 16px;
+      color: #EFC712; text-align: center; padding: 32px 0;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────────────── */
+    #footer {
+      background: #1A0F18;
+      padding: 32px 60px;
+      text-align: center;
+    }
+    .footer-copy {
+      font-family: var(--f); font-weight: 400; font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .navbar { padding: 0 20px; }
+      .nav-tagline, .nav-separator, .nav-organizer { display: none; }
+
+      /* Navbar mobile — garder uniquement PRIMARY DAY */
+      #nav-tagline, #nav-right { display: none !important; }
+      nav { padding: 0 20px; }
+
+      #hero { flex-direction: column; padding: 48px 24px; gap: 40px; }
+      .hero-right { width: 100%; align-items: center; overflow: visible; }
+      .hero-title { font-size: 28px; }
+      .hero-text  { font-size: 16px; }
+      .hero-logo  { width: 220px; }
+      .eventail-fallback { height: 300px; }
+      .fan { width: 170px; height: 227px; }
+      .fan.fp-back   { left: 5px; top: 30px; }
+      .fan.fp-center { margin-left: -85px; top: 5px; }
+      .fan.fp-front  { right: 5px; top: 50px; }
+      .hero-partners { align-items: center; }
+      .hero-partners-logos { justify-content: center; }
+
+      .acteurs-logos { padding: 32px 5%; gap: 24px; }
+
+      #themes   { padding: 80px 24px; }
+      .sec-title-dark, .sec-title-dark-sm, .sec-title-light, .lieu-title, .request-title { font-size: 32px; }
+      .themes-grid  { grid-template-columns: 1fr; }
+
+      #format   { padding: 64px 24px; }
+      .format-grid  { grid-template-columns: repeat(2,1fr); gap: 20px; }
+
+      #speakers { padding: 80px 24px; }
+      .speakers-grid { grid-template-columns: 1fr; }
+
+      #lieu         { flex-direction: column; padding: 60px 6%; gap: 40px; }
+      .lieu-text    { flex: none; width: 100%; }
+      .lieu-mosaic  { flex: none; width: 100%; height: 320px; border-radius: 8px; }
+
+      #request  { padding: 80px 6%; }
+      #invitation-form .form-row { grid-template-columns: 1fr; }
+
+      #footer   { padding: 40px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .format-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ══════════════════════════════════════════════════════════ -->
+<nav style="background:#3D1A35; position:sticky; top:0; z-index:100;
+height:64px; padding:0 48px; display:flex; align-items:center;
+justify-content:space-between;
+border-bottom:1px solid rgba(255,255,255,0.08);">
+
+  <!-- GAUCHE : logo Primary uniquement -->
+  <img src="logo_primary_blanc.svg" alt="Primary"
+       style="height:18px; width:auto; opacity:0.65;">
+
+  <!-- DROITE : CTA -->
+  <a href="#request" style="background:#EFC712; color:#3D1A35;
+  font-family:'Brokmann','DM Sans',sans-serif; font-weight:500;
+  font-size:14px; padding:10px 22px; border-radius:4px;
+  text-decoration:none; white-space:nowrap;">
+  Demander une invitation →</a>
+
+</nav>
+
+<!-- ═══ SECTION 1 — HERO ═════════════════════════════════════════════ -->
+<section id="hero">
+
+  <!-- Colonne gauche -->
+  <div class="hero-left">
+
+    <!-- ① Logo PRIMARY DAY — version blanche (fond bordeaux) -->
+    <img src="NOUVEAULOGO2.png" alt="PRIMARY DAY" class="hero-logo" />
+
+    <!-- ② Infos événement — 1 seule ligne -->
+    <div class="hero-meta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span>25 Septembre 2026</span>
+      <span class="sep">·</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>Paris 8ème</span>
+    </div>
+
+    <!-- ③ Titre éditorial -->
+    <h1 class="hero-title">Le médecin généraliste<br>de demain</h1>
+
+    <!-- ④ Texte de présentation -->
+    <p class="hero-text">
+      Le nouveau rendez-vous des médecins généralistes qui veulent exercer autrement, et mieux. Des médecins, chercheurs et entrepreneurs réunis autour d'une conviction commune : la médecine générale se réinvente. Et ceux qui l'exercent aussi.
+    </p>
+
+    <!-- ⑤ CTA -->
+    <a href="#request" class="hero-cta">Demander une invitation →</a>
+
+  </div>
+
+  <!-- Colonne droite -->
+  <div class="hero-right">
+    <img class="hero-eventail" src="eventail.png" alt="PRIMARY DAY"
+         onerror="this.style.display='none';document.getElementById('ev-fallback').style.display='flex'" />
+    <div id="ev-fallback" class="eventail-fallback" style="display:none">
+      <img class="fan fp-back"   src="5Y6A6134.jpg"   alt="" />
+      <img class="fan fp-center" src="0N6A6709.jpg"   alt="" />
+      <img class="fan fp-front"  src="5Y6A6187_2.jpg" alt="" />
+    </div>
+    <div style="margin-top:20px; display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+      <span style="font-weight:400; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:rgba(255,255,255,0.4);">avec le soutien de</span>
+      <img src="logogroupe.png" style="height:auto; width:auto; max-height:48px; filter:brightness(0) invert(1); opacity:0.7;">
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══ SECTION 2 — ACTEURS ══════════════════════════════════════════ -->
+<section id="brands" class="acteurs-logos">
+  <div class="logo-wrap"><img src="logo_doctolib_NEW.png" alt="Doctolib"></div>
+  <div class="logo-wrap"><img src="logo_nabla.jpg" alt="Nabla"></div>
+  <div class="logo-wrap"><img src="logo_withings_NEW.png" alt="Withings" style="max-height:17px;"></div>
+  <div class="logo-wrap"><img src="logo_alan_NEW.png" alt="Alan"></div>
+  <div class="logo-wrap"><img src="logo_deepmind_NEW.png" alt="Google DeepMind" style="max-height:66px;"></div>
+</section>
+
+<!-- ═══ SECTION 3 — THÈMES ═══════════════════════════════════════════ -->
+<section id="themes">
+  <h2 class="sec-title-dark anim">Au cœur des conversations</h2>
+  <div class="themes-grid">
+    <div class="theme-card anim">
+      <span class="theme-tag">IA &amp; Clinique</span>
+      <h3>Algorithmes, données,<br>décision clinique :</h3>
+      <p>L'IA au cœur de la consultation</p>
+    </div>
+    <div class="theme-card anim" style="transition-delay:.1s">
+      <span class="theme-tag">Longévité</span>
+      <h3>Longévité, prévention,<br>médecine prédictive :</h3>
+      <p>Le généraliste, l'acteur phare du bien vieillir</p>
+    </div>
+    <div class="theme-card anim" style="transition-delay:.2s">
+      <span class="theme-tag">Collectif</span>
+      <h3>Soin d'équipe,<br>médecine de demain :</h3>
+      <p>Le collectif comme nouveau paradigme</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4 — SPEAKERS ═════════════════════════════════════════ -->
+<section id="speakers">
+  <h2 class="sec-title-light anim">Ils viennent réfléchir avec vous</h2>
+  <div class="speakers-grid" id="speakersGrid"></div>
+</section>
+
+<!-- ═══ SECTION 5 — FORMAT ════════════════════════════════════════════ -->
+<section id="format">
+  <h2 class="sec-title-dark-sm anim">Le programme</h2>
+  <div class="format-grid">
+    <div class="format-item anim">
+      <div class="format-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="format-label">3 conversations</div>
+      <div class="format-sublabel">pour repenser vraiment sa pratique</div>
+    </div>
+    <div class="format-item anim" style="transition-delay:.1s">
+      <div class="format-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="format-label">150 invités passionnés</div>
+      <div class="format-sublabel">sur invitation nominative</div>
+    </div>
+    <div class="format-item anim" style="transition-delay:.2s">
+      <div class="format-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      </div>
+      <div class="format-label">6 speakers passionnants</div>
+      <div class="format-sublabel">des voix qui font autorité</div>
+    </div>
+    <div class="format-item anim" style="transition-delay:.3s">
+      <div class="format-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 11v11"/><path d="M20 2H4l6 9.46V17l4 2V11.46L20 2z"/></svg>
+      </div>
+      <div class="format-label">1 soirée &amp; cocktail</div>
+      <div class="format-sublabel">pour prolonger les conversations</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 6 — LIEU ═════════════════════════════════════════════ -->
+<section id="lieu">
+  <div class="lieu-text">
+    <h2 class="lieu-title anim">FUGA Space Monceau</h2>
+    <div class="anim" style="display:flex; align-items:center; gap:8px; margin-bottom:24px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EFC712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span style="font-family:'Brokmann','DM Sans',sans-serif; font-size:15px; color:#2D2D2D; opacity:0.55;">32 rue de Monceau · Paris 8ème</span>
+    </div>
+    <p class="lieu-desc anim">
+      150 places. Un auditorium rétro-futuriste<br>
+      conçu pour les grandes conversations.<br>
+      Un bar pour les prolonger<br>
+      jusqu'au bout de la nuit.
+    </p>
+  </div>
+  <div class="lieu-mosaic anim">
+    <img src="auditorium.jpg" class="mosaic-main" alt="Auditorium">
+    <img src="bar.png" class="mosaic-top" alt="Bar">
+    <img src="dj_booth.jpg" class="mosaic-bottom" alt="Foyer">
+  </div>
+</section>
+
+<!-- ═══ SECTION 7 — FORMULAIRE ═══════════════════════════════════════ -->
+<section id="request">
+  <div class="request-inner">
+    <h2 class="request-title anim">Demandez votre invitation</h2>
+    <p class="request-subtitle anim">Places limitées · Réponse sous 72h</p>
+    <form id="invitation-form" novalidate>
+
+      <!-- Ligne 1 : Prénom + Nom -->
+      <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div>
+          <label>PRÉNOM *</label>
+          <input type="text" name="prenom" placeholder="Marie">
+        </div>
+        <div>
+          <label>NOM *</label>
+          <input type="text" name="nom" placeholder="Dupont">
+        </div>
+      </div>
+
+      <!-- Ligne 2 : Email -->
+      <div>
+        <label>EMAIL PROFESSIONNEL *</label>
+        <input type="email" name="email" placeholder="marie.dupont@cabinet.fr">
+      </div>
+
+      <!-- Ligne 3 : Spécialité + Structure -->
+      <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div>
+          <label>SPÉCIALITÉ *</label>
+          <input type="text" name="specialite" placeholder="Médecin généraliste">
+        </div>
+        <div>
+          <label>STRUCTURE *</label>
+          <input type="text" name="structure" placeholder="Cabinet de groupe · Paris">
+        </div>
+      </div>
+
+      <!-- Toggle parrain -->
+      <div style="margin: 8px 0;">
+        <button type="button" id="toggle-parrain"
+        onclick="toggleParrain()"
+        style="background:none; border:none; cursor:pointer;
+        font-family:'Brokmann','DM Sans',sans-serif;
+        font-size:13px; color:#EFC712; padding:0;
+        display:flex; align-items:center; gap:8px;">
+          <span id="toggle-icon">+</span>
+          <span>Inviter un confrère</span>
+        </button>
+
+        <div id="parrain-fields"
+        style="max-height:0; overflow:hidden;
+        transition: max-height 0.3s ease, opacity 0.3s ease;
+        opacity:0;">
+          <div style="display:grid; grid-template-columns:1fr 1fr;
+          gap:16px; margin-top:16px;">
+            <div>
+              <label style="font-family:'Brokmann','DM Sans',sans-serif;
+              font-size:11px; text-transform:uppercase;
+              letter-spacing:0.12em; color:rgba(255,255,255,0.4);
+              display:block; margin-bottom:6px;">
+              Prénom &amp; nom</label>
+              <input type="text" placeholder="Dr. Marie Dupont"
+              style="width:100%; background:rgba(255,255,255,0.05);
+              border:1px solid rgba(255,255,255,0.15);
+              border-radius:6px; padding:14px 16px;
+              font-family:'Brokmann','DM Sans',sans-serif;
+              font-size:15px; color:#FFFFFF; outline:none;
+              box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="font-family:'Brokmann','DM Sans',sans-serif;
+              font-size:11px; text-transform:uppercase;
+              letter-spacing:0.12em; color:rgba(255,255,255,0.4);
+              display:block; margin-bottom:6px;">
+              Email</label>
+              <input type="email" placeholder="marie.dupont@cabinet.fr"
+              style="width:100%; background:rgba(255,255,255,0.05);
+              border:1px solid rgba(255,255,255,0.15);
+              border-radius:6px; padding:14px 16px;
+              font-family:'Brokmann','DM Sans',sans-serif;
+              font-size:15px; color:#FFFFFF; outline:none;
+              box-sizing:border-box;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bouton -->
+      <button type="submit">Envoyer ma demande →</button>
+
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+<footer id="footer">
+  <p class="footer-copy">© PRIMARY DAY 2026 — Un événement Primary</p>
+</footer>
+
+<!-- ═══ JAVASCRIPT ════════════════════════════════════════════════════ -->
+<script>
+  /* ── SPEAKERS DATA — modifier ici ────────────────────────────────── */
+  const SPEAKERS = [
+    {
+      photo: "jebibault3HD.png",
+      name: "Jean-Emmanuel Bibault",
+      role: "Oncologue · Pionnier de l'IA médicale",
+      org: "HEGP — Hôpital Européen Georges Pompidou"
+    },
+    {
+      photo: "Christophe_de_JAEGER.jpg",
+      name: "Christophe De Jaeger",
+      role: "Gérontologue · Expert longévité",
+      org: "Institut de Médecine et Physiologie de la Longévité"
+    },
+    {
+      photo: "catherine_grenier.jpg",
+      name: "Catherine Grenier",
+      role: "Directrice générale adjointe",
+      org: "Haute Autorité de Santé"
+    },
+    {
+      photo: "jc_samuelian.jpg",
+      name: "Jean-Charles Samuelian",
+      role: "Co-fondateur & CEO",
+      org: "Alan"
+    },
+    {
+      photo: "speaker_martinot.jpg",
+      name: "Pauline Martinot",
+      role: "Médecin · Experte en prévention & innovation",
+      org: "Ancienne conseillère santé au ministère"
+    },
+    {
+      photo: "speaker_barral.jpeg",
+      name: "Joëlle Barral",
+      role: "Directrice de la recherche et de l'ingénierie",
+      org: "Google DeepMind"
+    }
+  ];
+
+  /* ── BUILD SPEAKERS ──────────────────────────────────────────────── */
+  (function () {
+    var grid = document.getElementById('speakersGrid');
+    SPEAKERS.forEach(function (s, i) {
+      var card = document.createElement('div');
+      card.className = 'speaker-card anim';
+      if (i > 0) card.style.transitionDelay = (i * 0.08) + 's';
+
+      var imgEl = new Image();
+      imgEl.src = s.photo;
+      imgEl.alt = s.name;
+      imgEl.onload = function () {
+        card.insertBefore(imgEl, card.firstChild);
+      };
+      imgEl.onerror = function () {
+        var ph = document.createElement('div');
+        ph.className = 'sp-placeholder';
+        ph.innerHTML = '<span>' + s.name.split(' ').map(function(w){return w[0];}).join('') + '</span>';
+        card.insertBefore(ph, card.firstChild);
+      };
+
+      card.innerHTML +=
+        '<div class="speaker-overlay"></div>' +
+        '<div class="speaker-text">' +
+          '<div class="speaker-name">' + s.name + '</div>' +
+          '<div class="speaker-role">' + s.role + '</div>' +
+          '<div class="speaker-org">'  + s.org  + '</div>' +
+        '</div>';
+
+      /* insert img before overlay */
+      card.insertBefore(imgEl, card.firstChild);
+      grid.appendChild(card);
+    });
+  })();
+
+  /* ── FORMULAIRE — validation custom ─────────────────────────────── */
+  (function () {
+    var form = document.getElementById('invitation-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inputs = form.querySelectorAll('input');
+      var valid = true;
+      inputs.forEach(function (inp) {
+        if (!inp.value.trim()) {
+          inp.style.borderColor = 'rgba(200,150,12,0.8)';
+          valid = false;
+        } else {
+          inp.style.borderColor = '';
+        }
+      });
+      if (!valid) return;
+      var inner = document.querySelector('.request-inner');
+      inner.innerHTML =
+        '<p class="form-confirm">Merci. Nous reviendrons vers vous sous 72h.</p>';
+    });
+  })();
+
+  /* ── INTERSECTION OBSERVER ───────────────────────────────────────── */
+  (function () {
+    var els = document.querySelectorAll('.anim');
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { obs.observe(el); });
+  })();
+</script>
+<script>
+  function toggleParrain() {
+    var fields = document.getElementById('parrain-fields');
+    var icon = document.getElementById('toggle-icon');
+    var isOpen = fields.style.maxHeight !== '0px' && fields.style.maxHeight !== '';
+    if (isOpen) {
+      fields.style.maxHeight = '0';
+      fields.style.opacity = '0';
+      icon.textContent = '+';
+    } else {
+      fields.style.maxHeight = '120px';
+      fields.style.opacity = '1';
+      icon.textContent = '▾';
+    }
+  }
+</script>
+</body>
+</html>

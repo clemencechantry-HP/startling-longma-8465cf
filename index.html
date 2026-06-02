@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRIMARY DAY — 18 septembre 2026 · Paris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+
+    /* ── BROCKMANN ─────────────────────────────────────────── */
+    @font-face {
+      font-family: 'Brockmann';
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/Brockmann-Regular.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'Brockmann';
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/Brockmann-SemiBold.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'Brockmann';
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+      src: url('fonts/Brockmann-Bold.otf') format('opentype');
+    }
+
+    /* ── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ── VARIABLES ─────────────────────────────────────────── */
+    :root {
+      --bg-dark:       #0D1117;
+      --bg-dark-alt:   #161B22;
+      --bg-light:      #F8F7F4;
+      --bg-light-alt:  #EFEDE8;
+      --accent-gold:   #C8960C;
+      --accent-violet: #7C3AED;
+      --text-light:    #F0F0F0;
+      --text-dark:     #1A1A1A;
+      --text-muted:    #9CA3AF;
+      --border-dark:   rgba(255,255,255,0.07);
+      --border-light:  rgba(0,0,0,0.08);
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN TEXTURE on dark sections ────────────────────── */
+    .grain { position: relative; }
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 300px 300px;
+    }
+    .grain > * { position: relative; z-index: 1; }
+
+    /* ── NAV ───────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,17,23,0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-dark);
+      height: 60px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-primary-logo {
+      height: 18px;
+      width: auto;
+      opacity: 0.65;
+      filter: brightness(0) invert(1);
+    }
+    .btn-gold {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: #0D1117;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-gold:hover { background: #B8850B; transform: translateY(-1px); }
+
+    /* ── HERO — dark + grain + violet halo ─────────────────── */
+    #hero {
+      background:
+        radial-gradient(ellipse at 80% 0%,   rgba(124,58,237,0.16) 0%, transparent 52%),
+        radial-gradient(ellipse at 15% 100%,  rgba(124,58,237,0.08) 0%, transparent 45%),
+        var(--bg-dark);
+      padding: 96px 6% 72px;
+      text-align: center;
+    }
+    .hero-wordmark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 32px;
+    }
+    .hero-meta .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hero-meta .meta-icon { color: var(--accent-gold); opacity: 0.8; }
+    .hero-meta .meta-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+    .hero-title {
+      font-family: 'Brockmann', sans-serif;
+      font-weight: 600;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.15;
+      color: #fff;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+    .hero-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.65;
+      color: rgba(255,255,255,0.5);
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+    .hero-photos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      height: 380px;
+      margin-top: 64px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .hero-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── THÈMES — light ─────────────────────────────────────── */
+    #themes {
+      background: var(--bg-light);
+      padding: 96px 6%;
+    }
+    .section-title-serif {
+      font-family: 'Brockmann', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 56px;
+    }
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .theme-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 32px 28px;
+    }
+    .theme-tag {
+      display: inline-block;
+      font-family: 'Brockmann', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      border: 1px solid rgba(200,150,12,0.3);
+      background: rgba(200,150,12,0.06);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+    .theme-card h3 {
+      font-family: 'Brockmann', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .theme-card p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(26,26,26,0.55);
+    }
+
+    /* ── PROGRAMME — light-alt ──────────────────────────────── */
+    #programme {
+      background: var(--bg-light-alt);
+      padding: 80px 6%;
+    }
+    #programme .section-title-serif {
+      color: var(--text-dark);
+      margin-bottom: 48px;
+    }
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+    }
+    .format-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .format-icon-wrap {
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+    .format-label {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--text-dark);
+      line-height: 1.3;
+    }
+    .format-sublabel {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: rgba(26,26,26,0.5);
+      line-height: 1.5;
+    }
+
+    /* ── BÉNÉFICES — dark + violet halo ─────────────────────── */
+    #benefices {
+      background:
+        radial-gradient(ellipse at 90% 50%,  rgba(124,58,237,0.13) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 50%,  rgba(124,58,237,0.07) 0%, transparent 45%),
+        var(--bg-dark);
+      padding: 96px 6%;
+    }
+    #benefices .section-title-serif {
+      color: #fff;
+      margin-bottom: 64px;
+      max-width: 520px;
+    }
+    .benefices-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+    .benefice-item {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .benefice-emoji {
+      font-size: 28px;
+      line-height: 1;
+    }
+    .benefice-item h4 {
+      font-family: 'Brockmann', sans-serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .benefice-item p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* ── FUGA — light, layout V0 side-by-side ───────────────── */
+    #fuga {
+      background: var(--bg-light);
+      padding: 100px 6%;
+      display: flex;
+      align-items: center;
+      gap: 72px;
+    }
+    .fuga-text { flex: 0 0 40%; }
+    .fuga-title {
+      font-family: 'Brockmann', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+    .fuga-address {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: rgba(26,26,26,0.45);
+      margin-bottom: 24px;
+    }
+    .fuga-address svg { flex-shrink: 0; }
+    .fuga-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(26,26,26,0.65);
+    }
+    .fuga-mosaic {
+      flex: 0 0 56%;
+      display: grid;
+      grid-template-columns: 60% 40%;
+      grid-template-rows: 1fr 1fr;
+      height: 480px;
+      gap: 4px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .mosaic-main   { grid-column: 1; grid-row: 1 / 3; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mosaic-top    { grid-column: 2; grid-row: 1;     width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mosaic-bottom { grid-column: 2; grid-row: 2;     width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ── FORMULAIRE — dark + gold halo ──────────────────────── */
+    #form-section {
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(200,150,12,0.11) 0%, transparent 55%),
+        var(--bg-dark);
+      padding: 112px 6%;
+      text-align: center;
+    }
+    #form-section .section-title-serif {
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .form-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 52px;
+    }
+    .request-form {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .request-form input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .request-form input::placeholder { color: rgba(255,255,255,0.28); }
+    .request-form input:focus {
+      border-color: rgba(200,150,12,0.6);
+      box-shadow: 0 0 0 3px rgba(200,150,12,0.09);
+    }
+    .form-divider {
+      border: none;
+      border-top: 1px solid var(--border-dark);
+      margin: 4px 0;
+    }
+    .invite-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--accent-gold);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s;
+    }
+    .invite-icon {
+      width: 20px; height: 20px;
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; line-height: 1;
+      transition: transform 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+    }
+    .invite-toggle.open .invite-icon { transform: rotate(45deg); border-color: rgba(255,255,255,0.25); }
+    .invite-toggle.open { color: rgba(255,255,255,0.3); }
+    .invite-block { display: none; flex-direction: column; gap: 12px; }
+    .invite-block.open { display: flex; }
+    .btn-submit {
+      width: 100%;
+      background: var(--accent-gold);
+      color: #0D1117;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 17px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { background: #B8850B; transform: translateY(-1px); }
+
+    /* ── FOOTER ────────────────────────────────────────────── */
+    footer {
+      background: var(--bg-dark);
+      padding: 36px 6%;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.22);
+    }
+
+    /* ── SCROLL ANIMATIONS ─────────────────────────────────── */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .animate-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 0 5%;
+        grid-template-columns: 1fr auto;
+      }
+      .nav-center { display: none; }
+
+      #hero { padding: 72px 5% 56px; }
+      .hero-photos {
+        grid-template-columns: 1fr;
+        height: auto; gap: 6px;
+        border-radius: 10px; margin-top: 48px;
+      }
+      .hero-photos img { height: 200px; }
+
+      #themes, #programme, #benefices, #form-section { padding: 72px 5%; }
+      .themes-grid { grid-template-columns: 1fr; }
+      .format-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+      .benefices-row { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+      #fuga { flex-direction: column; padding: 72px 5%; gap: 40px; }
+      .fuga-text { flex: none; width: 100%; }
+      .fuga-mosaic {
+        flex: none; width: 100%;
+        height: 320px; border-radius: 10px;
+      }
+
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 28px 5%; }
+    }
+    @media (max-width: 540px) {
+      .benefices-row { grid-template-columns: 1fr; }
+      .format-grid { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     NAV
+════════════════════════════════ -->
+<nav>
+  <img src="logo_primary_blanc.svg" alt="Primary" class="nav-primary-logo" />
+  <a href="#form-section" class="btn-gold">Demander une invitation →</a>
+</nav>
+
+<!-- ════════════════════════════════
+     HERO — dark · grain · halo violet
+════════════════════════════════ -->
+<section id="hero" class="grain">
+
+  <div class="hero-wordmark animate-in">PRIMARY DAY</div>
+
+  <div class="hero-meta animate-in" style="transition-delay:.06s">
+    <span class="meta-item">
+      <svg class="meta-icon" width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="1" y="2.5" width="12" height="10" rx="1.5"/><path d="M1 5.5h12"/><path d="M4.5 1v2M9.5 1v2"/></svg>
+      18 Septembre 2026
+    </span>
+    <span class="meta-dot"></span>
+    <span class="meta-item">
+      <svg class="meta-icon" width="11" height="13" viewBox="0 0 11 14" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M5.5 13S1 9 1 5.5a4.5 4.5 0 0 1 9 0C10 9 5.5 13 5.5 13z"/><circle cx="5.5" cy="5.5" r="1.5"/></svg>
+      Paris 8ème
+    </span>
+  </div>
+
+  <h1 class="hero-title animate-in" style="transition-delay:.12s">
+    La médecine de demain se construit ici.
+  </h1>
+
+  <p class="hero-sub animate-in" style="transition-delay:.18s">
+    Le nouveau rendez-vous des médecins, chercheurs et entrepreneurs pour repenser la médecine générale.
+  </p>
+
+  <a href="#form-section" class="btn-gold animate-in" style="transition-delay:.24s">
+    Demander une invitation →
+  </a>
+
+  <div class="hero-photos animate-in" style="transition-delay:.36s">
+    <img src="5Y6A6134.jpg"   alt="PRIMARY DAY" />
+    <img src="0N6A6709.jpg"   alt="PRIMARY DAY" />
+    <img src="5Y6A6187_2.jpg" alt="PRIMARY DAY" />
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════
+     THÈMES — light
+════════════════════════════════ -->
+<section id="themes">
+
+  <h2 class="section-title-serif animate-in">Au cœur des conversations</h2>
+
+  <div class="themes-grid">
+
+    <div class="theme-card animate-in">
+      <span class="theme-tag">IA &amp; Clinique</span>
+      <h3>Algorithmes, données, décision clinique</h3>
+      <p>L'IA au cœur de la consultation</p>
+    </div>
+
+    <div class="theme-card animate-in" style="transition-delay:.1s">
+      <span class="theme-tag">Longévité</span>
+      <h3>Longévité, prévention, médecine prédictive</h3>
+      <p>Le généraliste, l'acteur phare du bien vieillir</p>
+    </div>
+
+    <div class="theme-card animate-in" style="transition-delay:.2s">
+      <span class="theme-tag">Collectif</span>
+      <h3>Soin d'équipe, médecine de demain</h3>
+      <p>Le collectif comme nouveau paradigme</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     PROGRAMME — light-alt · V0 style
+════════════════════════════════ -->
+<section id="programme">
+
+  <h2 class="section-title-serif animate-in">Le programme</h2>
+
+  <div class="format-grid">
+
+    <div class="format-item animate-in">
+      <div class="format-icon-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </div>
+      <div class="format-label">Demi-journée</div>
+      <div class="format-sublabel">Après-midi · 14h → soirée</div>
+    </div>
+
+    <div class="format-item animate-in" style="transition-delay:.08s">
+      <div class="format-icon-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </div>
+      <div class="format-label">Soirée</div>
+      <div class="format-sublabel">Cocktail jusqu'au bout de la nuit</div>
+    </div>
+
+    <div class="format-item animate-in" style="transition-delay:.16s">
+      <div class="format-icon-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="format-label">150 invités</div>
+      <div class="format-sublabel">Passionnés, triés sur le volet</div>
+    </div>
+
+    <div class="format-item animate-in" style="transition-delay:.24s">
+      <div class="format-icon-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div class="format-label">Sur invitation nominative</div>
+      <div class="format-sublabel">Chaque place est une décision</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     BÉNÉFICES — dark · grain · halo violet
+════════════════════════════════ -->
+<section id="benefices" class="grain">
+
+  <h2 class="section-title-serif animate-in">
+    Vous n'allez plus exercer comme avant.
+  </h2>
+
+  <div class="benefices-row">
+
+    <div class="benefice-item animate-in">
+      <div class="benefice-emoji">🩺</div>
+      <h4>Du terrain,<br>pas de la théorie</h4>
+      <p>Les pratiques de médecins installés qui ont déjà sauté le pas</p>
+    </div>
+
+    <div class="benefice-item animate-in" style="transition-delay:.08s">
+      <div class="benefice-emoji">🔬</div>
+      <h4>La recherche<br>rendue actionnable</h4>
+      <p>Les meilleurs chercheurs vulgarisent ce qui change la consultation</p>
+    </div>
+
+    <div class="benefice-item animate-in" style="transition-delay:.16s">
+      <div class="benefice-emoji">⚡</div>
+      <h4>Les innovations<br>en avant-première</h4>
+      <p>Ce qui arrive dans 2 ans, expliqué aujourd'hui</p>
+    </div>
+
+    <div class="benefice-item animate-in" style="transition-delay:.24s">
+      <div class="benefice-emoji">🤝</div>
+      <h4>Une communauté<br>qui pense autrement</h4>
+      <p>150 médecins sélectionnés qui regardent dans la même direction</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     FUGA — light · layout V0
+════════════════════════════════ -->
+<section id="fuga">
+
+  <div class="fuga-text">
+    <h2 class="fuga-title animate-in">FUGA Space Monceau</h2>
+    <div class="fuga-address animate-in" style="transition-delay:.06s">
+      <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#C8960C" stroke-width="1.4" stroke-linecap="round"><path d="M7 15S1 10.5 1 6.5a6 6 0 0 1 12 0C13 10.5 7 15 7 15z"/><circle cx="7" cy="6.5" r="2"/></svg>
+      32 rue de Monceau · Paris 8ème
+    </div>
+    <p class="fuga-desc animate-in" style="transition-delay:.12s">
+      150 places. Un auditorium rétro-futuriste conçu pour les grandes conversations. Un bar pour les prolonger jusqu'au bout de la nuit.
+    </p>
+  </div>
+
+  <div class="fuga-mosaic animate-in" style="transition-delay:.18s">
+    <img src="auditorium.jpg" class="mosaic-main"   alt="Auditorium FUGA" />
+    <img src="bar.png"        class="mosaic-top"    alt="Bar FUGA" />
+    <img src="dj_booth.jpg"   class="mosaic-bottom" alt="Foyer FUGA" />
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════
+     FORMULAIRE — dark · grain · halo or
+════════════════════════════════ -->
+<section id="form-section" class="grain">
+
+  <h2 class="section-title-serif animate-in">Demandez votre invitation</h2>
+  <p class="form-sub animate-in" style="transition-delay:.06s">Places limitées · Réponse sous 72h</p>
+
+  <form class="request-form animate-in" action="#" method="POST" novalidate style="transition-delay:.12s">
+
+    <div class="form-row-2">
+      <input type="text"  name="prenom"    placeholder="Prénom *" />
+      <input type="text"  name="nom"       placeholder="Nom *" />
+    </div>
+    <input type="email"   name="email"     placeholder="Email professionnel *" />
+    <input type="text"    name="specialite" placeholder="Spécialité *" />
+    <input type="text"    name="structure"  placeholder="Structure / Établissement *" />
+
+    <hr class="form-divider" />
+
+    <div class="invite-toggle" id="inviteToggle">
+      <span class="invite-icon">+</span>
+      Inviter un confrère
+    </div>
+
+    <div class="invite-block" id="inviteBlock">
+      <div class="form-row-2">
+        <input type="text"  name="c_prenom" placeholder="Prénom du confrère" />
+        <input type="text"  name="c_nom"    placeholder="Nom du confrère" />
+      </div>
+      <input type="email" name="c_email" placeholder="Email du confrère" />
+    </div>
+
+    <button type="submit" class="btn-submit">Envoyer ma demande →</button>
+  </form>
+
+</section>
+
+<!-- ════════════════════════════════
+     FOOTER
+════════════════════════════════ -->
+<footer>
+  <span>© PRIMARY DAY 2026</span>
+  <span>helloprimary.care</span>
+</footer>
+
+<!-- ════════════════════════════════
+     JS
+════════════════════════════════ -->
+<script>
+  /* Scroll reveal */
+  (function () {
+    var els = document.querySelectorAll('.animate-in');
+    var io  = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -24px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* Invite toggle */
+  (function () {
+    var t = document.getElementById('inviteToggle');
+    var b = document.getElementById('inviteBlock');
+    if (!t || !b) return;
+    t.addEventListener('click', function () {
+      var open = b.classList.toggle('open');
+      t.classList.toggle('open', open);
+    });
+  })();
+
+  /* Form validation */
+  (function () {
+    var form = document.querySelector('.request-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fields = ['prenom','nom','email','specialite','structure'];
+      var ok = true;
+      fields.forEach(function (n) {
+        var inp = form.querySelector('[name="' + n + '"]');
+        if (!inp) return;
+        if (!inp.value.trim()) {
+          inp.style.borderColor = 'rgba(200,150,12,0.7)';
+          inp.style.boxShadow   = '0 0 0 3px rgba(200,150,12,0.1)';
+          ok = false;
+        } else {
+          inp.style.borderColor = '';
+          inp.style.boxShadow   = '';
+        }
+      });
+      if (!ok) return;
+      form.innerHTML =
+        '<p style="font-family:\'Brockmann\',sans-serif;font-weight:600;font-size:18px;' +
+        'color:var(--accent-gold);text-align:center;padding:56px 0;line-height:1.6;">' +
+        'Merci. Nous reviendrons vers vous sous 72h.</p>';
+    });
+  })();
+</script>
+
+</body>
+</html>
